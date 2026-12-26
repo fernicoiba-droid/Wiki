@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wiki de Arkhan AO</title>
-<meta name="claude:search" content="Wiki completa de Arkhan AO, un Argentum Online: guías por nivel, razas, clases, equipo, criaturas, mapa del mundo, clanes, facciones y comparador, con gráficos del juego.">
+<meta name="claude:search" content="Wiki completa de Arkhan AO, juego de rol online: guías por nivel, razas, clases, equipo, criaturas, mapa del mundo, clanes, facciones y comparador, con gráficos del juego.">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#060b17;--p:#0d1730;--p2:#132349;--gold:#e9c46a;--gd:#8a6a2a;--tx:#e4ecff;--mut:#98abd4;--acc:#6db0ff}
@@ -105,7 +105,7 @@ after:()=>{const draw=()=>{const q=norm($('#f1').value),k=$('#f2').value;
  $('#f1').oninput=draw;$('#f2').onchange=draw;draw()}}}
 
 const PAGES={
-inicio:{t:'Wiki de Arkhan AO',h:()=>p('Arkhan AO es un servidor de Argentum Online donde cada forma de jugar tiene su propio premio. Acá está todo el juego, de la creación del personaje a los bosses.')+
+inicio:{t:'Wiki de Arkhan AO',h:()=>p('Arkhan AO es un juego de rol online donde cada forma de jugar tiene su propio premio. Acá está todo el juego, de la creación del personaje a los bosses.')+
  '<div class="grid">'+[['premium','Premium','Plata, Oro, ruleta y subastas'],['empezar','Primeros pasos','Instalar, crear el personaje y sobrevivir'],['razas','Razas y clases','Elegí cómo vas a jugar'],['mapas','El mundo','Ciudades, mapas y qué hay en cada uno'],['criaturas','Criaturas',Object.keys(D.npcs).length+' criaturas y lo que sueltan'],['armas','Equipamiento','Qué hace cada cosa y cómo conseguirla'],['monedas','Monedas especiales','Gloria, Honor y Colmillos'],['clanes','Clanes y bosses','Las 8 gemas y los niveles de clan'],['guerra','Eventos','Torneos, guerra faccionaria e invasiones']].map(x=>`<a class="card" href="#${x[0]}"><b>${x[1]}</b><span class="mut">${x[2]}</span></a>`).join('')+'</div>'},
 empezar:{t:'Primeros pasos',h:()=>h2('Instalar y actualizar')+ul(['Descomprimí el juego en una carpeta como <code>C:\\ArkhanAO</code>, no en Archivos de programa.','Abrí <b>Arkhan Ao 3.0.exe</b>.','Se actualiza solo: cada vez que lo abrís baja lo nuevo y se reinicia. Tu configuración no se pisa.'])+
  h2('Tu primer personaje')+ul(['Elegí <a href="#razas">raza</a> y <a href="#clases">clase</a>.','Empezás con 10 puntos de <a href="#habilidades">habilidades</a> para repartir.','Hasta el nivel 12 sos newbie.'])+
@@ -484,7 +484,17 @@ PAGES.mundo={t:'Mapa del mundo',h:()=>{const W=D.world;return sum('Tocá cualqui
  h2('Dungeons')+table(['Dungeon','Criaturas'],Object.entries(Object.entries(D.maps).filter(([m,v])=>v.z=='DUNGEON'&&v.c.length).reduce((o,[m,v])=>{const e=o[v.n]||(o[v.n]={m,c:new Set()});v.c.forEach(c=>e.c.add(c));return o},{})).map(([n,e])=>[`<a href="#mapa-${e.m}">${esc(n)}</a>`,[...e.c].map(nl).join(', ')]))+
  h2('Bosses')+`<div class="grid">${Object.entries(D.npcs).filter(([k,v])=>v.boss).sort((a,b)=>a[1].boss-b[1].boss).map(([id,v])=>{const m=v.maps[0];return`<div class="card" style="text-align:center">${miniBox(m,D.pos[m]&&D.pos[m][id]?[D.pos[m][id]]:[])}${sp(v.img,70)}<br>${v.boss}. ${nl(id)}<br>${ml(m)}</div>`}).join('')}</div>`}};
 
-const MENU=[['Empezar',['inicio','empezar','basicos','reglamento','comandos','faq']],['Guías',['entrenamiento','razas','clases','habilidades','niveles','ups']],['Equipamiento',['armas','armaduras','escudos','consumibles','otros','hechizos','comparar']],['Mundo',['mundo','mapas','criaturas','bosses','quests','llegar','comerciantes','oficios']],['Sistemas',['mercado','premium','ruleta','subastas','monedas','facciones','clanes','torneos','guerra','eventos']]];
+PAGES.monturas={t:'Monturas',h:()=>sum('Las monturas ya no se venden: cada una se gana juntando las cinco piezas de un ídolo.')+
+ `<img src="img/monturas.jpg" alt="Las ocho monturas de Arkhan AO" style="width:100%">`+h2('Cómo se consiguen')+
+ p(`1. Buscá al domador de la montura que querés, seleccionalo y escribí ${c('/QUEST')}.`)+
+ p('2. Con la quest aceptada, matá a la criatura que guarda las piezas. Cada una puede soltar cualquiera de las cinco, al azar.')+
+ p('3. La pieza que ya te salió no vuelve a salir. Van directo a tu inventario o, si está lleno, a tu bóveda.')+
+ p('4. Con las cinco, volvé con el domador y reclamá tu montura.')+
+ `<div class="tw"><table><thead><tr><th>Montura</th><th>Domador</th><th>Nivel</th><th>Criatura</th><th>Dungeon</th><th>Cada pieza</th></tr></thead><tbody><tr><td><b>Montura de Hydra</b></td><td>Eldrin el Domador, en Nix</td><td>40</td><td>Etognil Helado</td><td>Caverna Helada</td><td>0,5%</td></tr><tr><td><b>Montura de Smaug</b></td><td>Lirah Cazafuego, en Arghal</td><td>40</td><td>Dragón Rojo Infernal</td><td>Dungeon Inferno</td><td>0,5%</td></tr><tr><td><b>Montura de Ryu</b></td><td>Maestro Kaito, en Lindos</td><td>40</td><td>Guerrero Protector</td><td>Dungeon Morgolock</td><td>0,5%</td></tr><tr><td><b>Corcel de la Marea</b></td><td>Nereo el Marino, en Nix</td><td>30</td><td>Elemental de Agua Anciano</td><td>Ruinas de Earost</td><td>1%</td></tr><tr><td><b>Coloso de la Montaña</b></td><td>Bram Piedraviva, en Gotland</td><td>30</td><td>Elemental de Tierra Anciano</td><td>Dungeon Morgolock</td><td>1%</td></tr><tr><td><b>Corcel de la Brasa</b></td><td>Dario el Herrador, en Arghal</td><td>30</td><td>Elemental de Fuego Anciano</td><td>Dungeon Inferno</td><td>1%</td></tr><tr><td><b>Montura de Gran Dragón Negro</b></td><td>Morgrim el Sombrío, en Banderbill</td><td>35</td><td>Dragón Rojo</td><td>Dungeon Dragón</td><td>0,7%</td></tr><tr><td><b>Montura de Gran Dragón Dorado</b></td><td>Aurelia de Banderbill, en Banderbill</td><td>35</td><td>Medusa</td><td>Dungeon Veriil</td><td>0,7%</td></tr></tbody></table></div>`+
+ h2('Las piezas')+`<img src="img/piezas.jpg" alt="Las cinco piezas de cada ídolo" style="max-width:100%">`+
+ p('Las piezas son personales: no se caen al morir y no se pueden tirar, vender, comerciar ni robar. La montura tampoco se cae.')+
+ p('Solo suma el que mata a la criatura. No se puede montar bajo techo ni en dungeons.')};
+const MENU=[['Empezar',['inicio','empezar','basicos','reglamento','comandos','faq']],['Guías',['entrenamiento','razas','clases','habilidades','niveles','ups']],['Equipamiento',['armas','armaduras','escudos','consumibles','otros','hechizos','comparar']],['Mundo',['mundo','mapas','criaturas','bosses','quests','monturas','llegar','comerciantes','oficios']],['Sistemas',['mercado','premium','ruleta','subastas','monedas','facciones','clanes','torneos','guerra','eventos']]];
 $('#side').innerHTML=MENU.map(([t,l])=>`<h4>${t}</h4>`+l.map(k=>`<a href="#${k}" data-k="${k}">${k=='inicio'?'Portada':k=='mapas'?'Lista de mapas':PAGES[k].t}</a>`).join('')).join('');
 function detail(h){let m;
  if(m=h.match(/^obj-(\d+)$/))return ficha(m[1]);
